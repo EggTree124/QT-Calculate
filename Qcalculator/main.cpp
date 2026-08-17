@@ -1,17 +1,26 @@
 #include <QCoreApplication>
+#include <iostream>
+#include <string>
 #include <QTextStream>
-#include <QString>
+#include <Qstring>
+#include <QDate>
+#include <QDebug>
+using namespace std;
+
 int main(int argc, char *argv[])
 {
     QCoreApplication a(argc, argv);
-    QTextStream inputStr(stdin);
-    QTextStream outputStr(stdout);
+    QTextStream inputstr(stdin);//Provides Input
+    int birth_year;//Birth Year
+    int current_year = QDate::currentDate().year();
 
-    outputStr << "Hello, bitch. What's your name";
+    cout<<"Enter your name: ";
+    QString name = inputstr.readLine();
 
-    QString username = inputStr.readLine(); //Read Username until User presses Enter
+    cout <<"Enter your birth year: ";
+    cin >> birth_year;
 
-
-
+    qInfo() <<"Hello" << name;
+    qInfo() <<"Your age is now" << current_year - birth_year;
     return QCoreApplication::exec();
 }
